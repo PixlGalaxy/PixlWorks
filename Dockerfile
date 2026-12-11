@@ -1,7 +1,7 @@
 # PixlWorks Web App.
 
 # ---- 1. Build the landing page ------------------------------------------
-FROM node:24.22.3-alpine AS frontend
+FROM node:26.13.1-alpine AS frontend
 
 WORKDIR /build
 COPY frontend/package*.json ./
@@ -10,14 +10,14 @@ COPY frontend/ ./
 RUN npm run build
 
 # ---- 2. Resolve the Python dependencies ---------------------------------
-FROM python:3.12-slim AS backend
+FROM python:3.13-slim AS backend
 
 WORKDIR /build
 COPY backend/requirements.txt .
 RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 
 # ---- 3. Runtime ----------------------------------------------------------
-FROM python:3.12-slim
+FROM python:3.13-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
